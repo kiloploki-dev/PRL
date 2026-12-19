@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Secretos y datos del aula: nunca se distribuyen ni se suben
+certs/
+dades-aula/
+runtime/

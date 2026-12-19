@@ -1,0 +1,59 @@
+{
+  "name": "amb-la-prevencio",
+  "private": true,
+  "version": "13.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist dist-single",
+    "lint": "tsc --noEmit",
+    "build:single": "vite build --config vite.single.config.ts",
+    "assets:check": "node scripts/check-assets.mjs",
+    "test:pipeline": "tsx scripts/test-pipeline.ts",
+    "test:e2e": "npm run build && npm run build:single && python3 scripts/e2e.py && python3 scripts/play.py && python3 scripts/play_correct.py && python3 scripts/play_skills.py && python3 scripts/play_special.py && python3 scripts/test-conflict.py && python3 scripts/test-dialog.py && python3 scripts/test-prefs.py && python3 scripts/test-a11y.py && python3 scripts/test-panel.py && python3 scripts/test-guio.py && python3 scripts/test-gfx.py",
+    "test:collision": "tsx scripts/test-collision.ts",
+    "test:gait": "tsx scripts/test-gait.ts",
+    "test:character": "tsx scripts/make-test-character.ts",
+    "art:build": "python3 art-source/make-textures.py && node art-source/make-character.mjs && node art-source/make-props.mjs && python3 art-source/make-audio.py",
+    "textures:fetch": "node scripts/fetch-textures.mjs",
+    "test": "tsc --noEmit && tsx scripts/test-pipeline.ts && tsx scripts/test-collision.ts && tsx scripts/test-gait.ts && tsx scripts/test-r56-gamefeel.ts && tsx scripts/test-r57-gameplay.ts && tsx scripts/test-r58-unified.ts && node scripts/test-server.mjs && node scripts/test-server-reset.mjs && node scripts/test-server-headers.mjs && node scripts/test-server-utf8.mjs && node scripts/test-server-https.mjs && node scripts/test-server-auth.mjs && node scripts/test-sqlite.mjs && node scripts/test-server-stop.mjs && tsx scripts/test-content.ts",
+    "start": "node server.mjs",
+    "test:carga": "node scripts/test-carga.mjs",
+    "aula": "node scripts/aula-cli.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "three": "^0.187.0",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.25.0",
+    "fflate": "^0.8.4",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
